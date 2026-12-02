@@ -1,6 +1,6 @@
 {
   "name": "mcp-guard-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency Model Context Protocol (MCP) security SDK for AI agents. Enforce tool policies, require approval, and redact sensitive results.",
   "license": "MIT",
   "type": "module",

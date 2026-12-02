@@ -18,7 +18,7 @@ npm install mcp-guard-lite
 pip install mcp-guard-lite
 ```
 
-Run the command for your runtime after its registry release is published. This repository contains the `0.1.0` source. Live version badges reflect registry availability. To try an unpublished build, run `npm ci && npm run build` in [the Node.js package directory](mcp-guard-lite-node), or run `pip install ./mcp-guard-lite-python` from the repository root. For a local Node build, save and run the examples in `mcp-guard-lite-node` so package self-imports resolve.
+Run the command for your runtime. To build from source, run `npm ci && npm run build` in [the Node.js package directory](mcp-guard-lite-node), or run `pip install ./mcp-guard-lite-python` from the repository root. For a local Node build, save and run the examples in `mcp-guard-lite-node` so package self-imports resolve.
 
 ## Why mcp-guard-lite
 
@@ -442,7 +442,7 @@ Use a long-lived guard instance per application configuration. Derive the contex
 
 Use either standalone call and result inspection or the handler wrapper for each invocation. The wrapper counts the call and checks its result. Inspecting the same call separately consumes an additional call budget. Forward the value returned by result inspection or by the wrapper.
 
-The wrapped mock refund handler in each example is an application-level middleware integration. v0.1.0 provides no MCP SDK registration helper, client adapter, automatic SDK wrapper, or stdio proxy. Adapt your SDK's handler to the arguments and context shown above. Map guard exceptions to your transport's generic error response and expose only the rule identifier if appropriate. See the [integration guide](docs/integration.md) and [refund demo](mcp-guard-lite-node/examples/refund-approval.mjs) or its [Python counterpart](mcp-guard-lite-python/examples/refund_approval.py).
+The wrapped mock refund handler in each example is an application-level middleware integration. The standalone SDK provides no MCP SDK registration helper, client adapter, automatic SDK wrapper, or stdio proxy. Adapt your SDK's handler to the arguments and context shown above. Map guard exceptions to your transport's generic error response and expose only the rule identifier if appropriate. See the [integration guide](docs/integration.md) and [refund demo](mcp-guard-lite-node/examples/refund-approval.mjs) or its [Python counterpart](mcp-guard-lite-python/examples/refund_approval.py).
 
 ## API reference
 

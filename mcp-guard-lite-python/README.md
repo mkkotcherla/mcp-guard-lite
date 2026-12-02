@@ -4,7 +4,7 @@
 
 For example, a support agent can look up an order on its own and require supervisor approval for a refund. The approval applies to the exact order and amount reviewed. A changed amount requires fresh approval.
 
-![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue) [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE) ![Supported runtime](https://img.shields.io/badge/runtime-Python_%3E%3D3.10-blue)
+![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-blue) [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE) ![Supported runtime](https://img.shields.io/badge/runtime-Python_%3E%3D3.10-blue)
 
 ## What it does
 
