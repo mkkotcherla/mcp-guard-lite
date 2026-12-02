@@ -1,14 +1,19 @@
 # mcp-guard-lite
 
+**mcp-guard-lite is a zero-runtime-dependency security SDK for Model Context Protocol (MCP) tools in Python.** Use it where your application connects an AI agent to tools. It checks calls before they run and inspects results before they reach the model.
+
+For example, a support agent can look up an order on its own and require supervisor approval for a refund. The approval applies to the exact order and amount reviewed. A changed amount requires fresh approval.
+
 ![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue) [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE) ![Supported runtime](https://img.shields.io/badge/runtime-Python_%3E%3D3.10-blue)
 
-Development checkpoint for a zero-runtime-dependency MCP policy enforcement and risk detection SDK.
+## What it does
 
-The standalone guard checks exact tool denials, validates the restricted JSON domain, caps serialized request, result and tool-list bytes, and pins tool schemas by trusted application, tenant, server and session. A handler wrapper checks calls before execution and results before returning them to the caller.
+- **Controls tool access.** Apply allowlists and denylists, flag suspicious tool descriptions, and detect changes to a tool’s registered schema.
+- **Checks tool arguments.** Flag path traversal, protected files, restricted network destinations, and credential or personal-data patterns.
+- **Inspects tool results.** Block or sanitize recognized prompt-injection, credential, and personal-data patterns before forwarding results to the model.
+- **Limits agent activity.** Block repeated calls and enforce per-session call budgets. Use approval hooks for sensitive actions.
 
-Canonical JSON accepts null, booleans, strings containing Unicode scalar values, arrays, string-keyed objects and integers in the inclusive range −9007199254740991 through 9007199254740991. Whole-valued floats encode as integers. Keys sort by UTF-16 code units. Strings preserve their original Unicode normalization. The default ceilings are 4,096 entries per collection and 32 levels of nesting. Applications can lower either bound. Use `parse_guard_json` with bounded raw JSON text to reject duplicate keys and unsafe numeric literals. The raw parser accepts integer tokens only. Parsed objects can only represent the keys and numeric values preserved by the host parser.
-
-The standalone guard runs locally and can be used at a host application's tool boundary.
+Your application supplies trusted session identity and enforces permissions at execution time. Start with the quickstart below or see the [full API and integration examples](https://github.com/mkkotcherla/mcp-guard-lite#api-reference).
 
 ## Installation
 
@@ -127,5 +132,9 @@ In sanitize mode, `output_framing` optionally prefixes trusted framing to MCP te
 Configure `call_checks`, `filesystem_check`, `dns_check`, `final_destination_check`, and `rule_timeout_ms` to add trusted call admission checks. Checks match tool names using asterisk patterns and receive the canonical call JSON and trusted context. A false result denies admission. Asynchronous checks require the async inspection API or a wrapped handler. The host-specific check slots always fail closed, including in `FAIL_OPEN` mode. General custom checks default to mandatory and may explicitly opt out of mandatory failure handling. An explicit denial always blocks.
 
 The SDK runs these checks before admission. The host supplies the verification logic and must enforce its decision at the actual filesystem open or network connection, including redirects. Keep callbacks and their handling of raw call JSON trusted. An uncooperative async callback retains its pending slot until it settles. A synchronous check that blocks the thread can only be assessed against its deadline after it returns. The example with an application-supplied destination check runs via `PYTHONPATH=src python examples/host_check.py`.
+
+## JSON input and fingerprints
+
+Canonical JSON accepts null, booleans, strings containing Unicode scalar values, arrays, string-keyed objects and integers in the inclusive range −9007199254740991 through 9007199254740991. Whole-valued floats encode as integers. Keys sort by UTF-16 code units. Strings preserve their original Unicode normalization. The default ceilings are 4,096 entries per collection and 32 levels of nesting. Applications can lower either bound. Use `parse_guard_json` with bounded raw JSON text to reject duplicate keys and unsafe numeric literals. The raw parser accepts integer tokens only. Parsed objects can only represent the keys and numeric values preserved by the host parser.
 
 Maintained by [Kotcherla Murali Krishna](https://github.com/mkkotcherla).
