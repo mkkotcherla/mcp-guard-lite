@@ -1,0 +1,78 @@
+{
+  "canonical": [
+    {
+      "value": {
+        "z": [
+          true,
+          null,
+          {
+            "\u00e9": 0
+          }
+        ],
+        "a": 9007199254740991
+      },
+      "expected": "{\"a\":9007199254740991,\"z\":[true,null,{\"\u00e9\":0}]}"
+    },
+    {
+      "value": {
+        "\ue000": 2,
+        "\ud83d\ude00": 1
+      },
+      "expected": "{\"\ud83d\ude00\":1,\"\ue000\":2}"
+    },
+    {
+      "value": [
+        -0.0,
+        1.0,
+        "e\u0301",
+        "\u00e9"
+      ],
+      "expected": "[0,1,\"e\u0301\",\"\u00e9\"]"
+    }
+  ],
+  "unsupported": [
+    1.25,
+    9007199254740992,
+    "\ud800"
+  ],
+  "calls": [
+    {
+      "value": {
+        "name": "lookup",
+        "arguments": {
+          "query": "weather"
+        }
+      },
+      "rule": null
+    },
+    {
+      "value": {
+        "name": "restricted"
+      },
+      "rule": "TOOL_DENIED"
+    },
+    {
+      "value": {
+        "arguments": {}
+      },
+      "rule": "INVALID_JSON"
+    }
+  ],
+  "schemas": {
+    "initial": {
+      "name": "lookup",
+      "description": "Look up a label",
+      "inputSchema": {
+        "type": "object"
+      }
+    },
+    "mutated": {
+      "name": "lookup",
+      "description": "Updated description",
+      "inputSchema": {
+        "type": "object"
+      }
+    },
+    "fingerprint": "3a4e012c8a725eb497512d0f37f087db9203a1d9fdd3fc2fbf468d2c6347da57"
+  }
+}

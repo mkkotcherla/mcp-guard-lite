@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-guard-lite"
+version = "0.1.0"
+description = "Zero-dependency Model Context Protocol (MCP) security SDK for AI agents. Enforce tool policies, require approval, and redact sensitive results."
+requires-python = ">=3.10"
+dependencies = []
+license = "MIT"
+readme = "README.md"
+authors = [{name = "Kotcherla Murali Krishna"}]
+keywords = ["mcp", "model-context-protocol", "mcp-security", "ai-agents", "tool-security", "policy-engine", "prompt-injection", "human-in-the-loop", "audit-logging", "ssrf"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/mkkotcherla/mcp-guard-lite"
+Documentation = "https://github.com/mkkotcherla/mcp-guard-lite/blob/main/docs/integration.md"
+Repository = "https://github.com/mkkotcherla/mcp-guard-lite"
+Issues = "https://github.com/mkkotcherla/mcp-guard-lite/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_guard_lite"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/tests"]

@@ -1,0 +1,211 @@
+{
+  "policy": {
+    "schemaVersion": 1,
+    "id": "workspace",
+    "version": "1.0.0",
+    "defaultAction": "deny",
+    "rules": [
+      {
+        "id": "lookup-allowed",
+        "action": "allow",
+        "severity": "info",
+        "match": {
+          "applicationId": "app",
+          "serverId": "server",
+          "toolName": "lookup"
+        }
+      },
+      {
+        "id": "lookup-blocked",
+        "action": "deny",
+        "severity": "high",
+        "match": {
+          "tenantId": "restricted",
+          "toolName": "lookup"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "lookup-disabled",
+        "action": "deny",
+        "severity": "critical",
+        "match": {
+          "toolName": "lookup"
+        },
+        "enabled": false
+      },
+      {
+        "id": "server-blocked",
+        "action": "deny",
+        "severity": "medium",
+        "match": {
+          "serverId": "server",
+          "toolName": "restricted"
+        },
+        "exclude": [
+          {
+            "tenantId": "exception"
+          }
+        ]
+      },
+      {
+        "id": "restricted-allowed",
+        "action": "allow",
+        "severity": "info",
+        "match": {
+          "toolName": "restricted"
+        }
+      },
+      {
+        "id": "z-write-blocked",
+        "action": "deny",
+        "severity": "medium",
+        "match": {
+          "toolName": "write"
+        }
+      },
+      {
+        "id": "a-write-blocked",
+        "action": "deny",
+        "severity": "high",
+        "match": {
+          "toolName": "write"
+        }
+      },
+      {
+        "id": "approval",
+        "action": "approval",
+        "severity": "high",
+        "match": {
+          "toolName": "export",
+          "phase": "TOOL_CALL"
+        }
+      }
+    ]
+  },
+  "fingerprint": "df1361601188d19210cfcf20c48798d718063f3fb3586c0cef732dd67e77184c",
+  "cases": [
+    [
+      {},
+      "allow",
+      "lookup-allowed",
+      false
+    ],
+    [
+      {
+        "tenantId": "restricted"
+      },
+      "deny",
+      "lookup-blocked",
+      true
+    ],
+    [
+      {
+        "serverId": "other"
+      },
+      "deny",
+      null,
+      false
+    ],
+    [
+      {
+        "toolName": "missing"
+      },
+      "deny",
+      null,
+      false
+    ],
+    [
+      {
+        "toolName": "restricted"
+      },
+      "deny",
+      "server-blocked",
+      false
+    ],
+    [
+      {
+        "toolName": "restricted",
+        "tenantId": "exception"
+      },
+      "allow",
+      "restricted-allowed",
+      false
+    ],
+    [
+      {
+        "toolName": "write"
+      },
+      "deny",
+      "a-write-blocked",
+      false
+    ],
+    [
+      {
+        "toolName": "export"
+      },
+      "approval",
+      "approval",
+      false
+    ]
+  ],
+  "invalidOverrides": [
+    {
+      "schemaVersion": 2
+    },
+    {
+      "id": "test\n"
+    },
+    {
+      "unexpected": false
+    },
+    {
+      "rules": [
+        {
+          "id": "broken",
+          "action": "redact",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "rules": [
+        {
+          "id": "broken",
+          "action": "deny",
+          "severity": "high",
+          "mandatory": true,
+          "exclude": [
+            {
+              "tenantId": "test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rules": [
+        {
+          "id": "lookup-allowed",
+          "action": "allow",
+          "severity": "info",
+          "match": {
+            "applicationId": "app",
+            "serverId": "server",
+            "toolName": "lookup"
+          }
+        },
+        {
+          "id": "lookup-allowed",
+          "action": "allow",
+          "severity": "info",
+          "match": {
+            "applicationId": "app",
+            "serverId": "server",
+            "toolName": "lookup"
+          }
+        }
+      ]
+    }
+  ]
+}
